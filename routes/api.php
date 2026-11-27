@@ -23,5 +23,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logoutUser', [AuthController::class, 'logout']);
     Route::delete('/deleteListing/{listing}', [ListingController::class, 'deleteListing']);
     Route::put('/storePreferredIndustries', [IndustryController::class, 'storePreferredIndustries']);
+    Route::get('/usersPreferredIndustries', [IndustryController::class, 'getUsersPreferredIndustries']);
 Route::delete('/deleteUser', [AuthController::class, 'deleteUser']);
 });

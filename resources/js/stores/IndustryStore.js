@@ -19,12 +19,23 @@ export const useIndustryStore = defineStore('industry', () => {
         }
     }
 
-
+    async function getUsersPreferredIndustries() {
+        loading.value = true;
+        try {
+            const res = await api.get('usersPreferredIndustries');
+            industries.value = res.data.industries;
+        } catch(err) {
+            error.value = error.response?.data?.message || 'failed to get users preferred industries';
+        } finally {
+            loading.value = false;
+        }
+    }
 
    return {
        error,
        loading,
        industries,
        getAllIndustries,
+       getUsersPreferredIndustries,
    }
 });
