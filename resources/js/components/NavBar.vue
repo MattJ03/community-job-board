@@ -84,6 +84,12 @@ onMounted(async () => {
     authStore.name = res.data.account.name;
     firstLetter.value = authStore.name?.charAt('0').toUpperCase();
     await industryStore.getAllIndustries();
+       await industryStore.getUsersPreferredIndustries();
+       selectedIndustries.value = industryStore.userCurrentIndustries;
+       console.log('number user preferred induistries ' + selectedIndustries.value.length);
+
+
+
 
 
 });

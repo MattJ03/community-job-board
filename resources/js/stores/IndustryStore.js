@@ -6,6 +6,7 @@ export const useIndustryStore = defineStore('industry', () => {
     const loading = ref(false);
     const error = ref('');
     const industries = ref([]);
+    const userCurrentIndustries = ref([]);
 
    async function getAllIndustries() {
         loading.value = true;
@@ -23,7 +24,7 @@ export const useIndustryStore = defineStore('industry', () => {
         loading.value = true;
         try {
             const res = await api.get('usersPreferredIndustries');
-            industries.value = res.data.industries;
+            userCurrentIndustries.value = res.data.industries;
         } catch(err) {
             error.value = error.response?.data?.message || 'failed to get users preferred industries';
         } finally {
@@ -35,6 +36,7 @@ export const useIndustryStore = defineStore('industry', () => {
        error,
        loading,
        industries,
+       userCurrentIndustries,
        getAllIndustries,
        getUsersPreferredIndustries,
    }
