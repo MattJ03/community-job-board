@@ -34,4 +34,11 @@ class IndustryController extends Controller
 
         return response()->noContent();
     }
+
+    public function getUsersPreferredIndustries(Request $request) {
+
+        return response()->json([
+            'industries' => $request->user()->industries()->pluck('industries.id'),
+        ]);
+    }
 }
