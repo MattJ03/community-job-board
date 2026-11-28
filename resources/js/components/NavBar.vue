@@ -88,10 +88,6 @@ onMounted(async () => {
        selectedIndustries.value = industryStore.userCurrentIndustries;
        console.log('number user preferred induistries ' + selectedIndustries.value.length);
 
-
-
-
-
 });
 
 const moveToHome = async ()=> {
@@ -121,19 +117,16 @@ const logout = async () => {
     }
 }
 
-const closePreferredIndustries = () => {
-    selectedIndustries.value = [];
+const closePreferredIndustries = async () => {
     showPrefferedIndustries.value = false;
-}
-
-const clearPreferredIndustries = () => {
-    selectedIndustries.value = [];
+   await industryStore.getUsersPreferredIndustries()
 }
 
 const storeUserPreferredIndustries = async () => {
     loading.value = true;
     try {
         const res = await api.put('storePreferredIndustries', { industries: selectedIndustries.value });
+       await closePreferredIndustries();
         return true;
     } catch(err) {
         error.value = err.response?.data?.message || 'failed to put user preferred industries';
