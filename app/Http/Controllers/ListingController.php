@@ -179,22 +179,15 @@ class ListingController extends Controller
         }
         if($request->filled('search')) {
             $search = $request->query('search');
-            $listings->where(function ($listings) use ($search) {
-                $listings->where('title', 'LIKE', '%' . $search . '%')
+            $listings->where(function ($query) use ($search) {
+                $query->where('title', 'LIKE', '%' . $search . '%')
                     ->orWhere('description', 'LIKE', '%' . $search . '%')
                     ->orWhere('location', 'LIKE', '%' . $search . '%');
             });
         }
 
-        if($listings->count() < 0) {
-            return response()->json([
-                'listings' => $listings,
-                'message' => 'no listings found',
-            ]);
-        }
 
-        $companyListings = $listings->with('company');
-        $companyListings->orderBy('created_at', 'desc')->paginate(25);
+        $companyListings = $listings->with('company')->orderBy('created_at', 'desc')->paginate(26);
 
         return response()->json([
             'listings' => $companyListings,
