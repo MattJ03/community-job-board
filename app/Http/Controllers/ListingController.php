@@ -156,4 +156,50 @@ class ListingController extends Controller
         ]);
     }
 
+    public function listingsForCompany(Request $request) {
+        $user = auth('sanctum')->user();
+
+        $listings = Listing::where('company_id', $request->companyId)
+                                  ->where('status', 'online');
+
+        if($request->filled('location')) {
+            $listings->where('location', $request->location);
+        }
+        if($request->filled('industry')) {
+            $listings->where('industry', $request->industry);
+        }
+        if($request->filled('work_from')) {
+            $listings->where('work_from', $request->work_from);
+        }
+        if($request->filled('min_salary')) {
+            $listings->where('salary', '>=', $request->min_salary);
+        }
+        if($request->filled('min_hourly')) {
+            $listings->where('hourly', '>=', $request->min_hourly);
+        }
+        if($request->filled('search')) {
+            $search = $request->query('search');
+            $listings->where(function ($listings) use ($search) {
+                $listings->where('title', 'LIKE', '%' . $search . '%')
+                    ->orWhere('description', 'LIKE', '%' . $search . '%')
+                    ->orWhere('location', 'LIKE', '%' . $search . '%');
+            });
+        }
+
+        if($listings->count() < 0) {
+            return response()->json([
+                'listings' => $listings,
+                'message' => 'no listings found',
+            ]);
+        }
+
+        $companyListings = $listings->with('company');
+        $companyListings->orderBy('created_at', 'desc')->paginate(25);
+
+        return response()->json([
+            'listings' => $companyListings,
+            'message' => 'listings returned',
+        ]);
+    }
+
 }
