@@ -12,7 +12,7 @@
             <div class="users-account">
             <span class="my-account-btn" @click="showAccountActions = !showAccountActions"> {{ firstLetter }}</span>
                 <div v-if="showAccountActions" class="user-account-actions">
-                    <span @click="showPrefferedIndustries = true; showAccountActions = false;">Preferred industries</span>
+                    <span @click="showPrefferedIndustries = true; showAccountActions = false;" v-if="accountType === 'user'">Preferred industries</span>
                     <div class="horizontal-line"></div>
                 </div>
             </div>
