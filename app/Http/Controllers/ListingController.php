@@ -160,7 +160,7 @@ class ListingController extends Controller
         $user = auth('sanctum')->user();
 
         $listings = Listing::where('company_id', $request->companyId)
-                                  ->where('status', 'online');
+                                  ->where('status', 'open');
 
         if($request->filled('location')) {
             $listings->where('location', $request->location);

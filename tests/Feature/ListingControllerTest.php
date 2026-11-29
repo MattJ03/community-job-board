@@ -153,11 +153,12 @@ class ListingControllerTest extends TestCase
 
         $listings1 = Listing::factory()->count(2)->create([
             'company_id' => $company1->id,
-            'status' => 'online',
+            'status' => 'open',
         ]);
 
         $listings2 = Listing::factory()->count(2)->create([
             'company_id' => $company2->id,
+            'status' => 'open',
         ]);
 
         $response = $this->getJson('/api/companyListings?companyId=' . $company1->id);
