@@ -7,11 +7,13 @@ import CompanyLogin from "../screens/CompanyLogin.vue";
 import UploadListing from "../screens/UploadListing.vue";
 import { useCompanyAuthStore } from "../stores/CompanyAuthStore.js";
 import ListingInfo from "../screens/ListingInfo.vue";
+import CompanyListings from "../screens/CompanyListings.vue";
 
 const routes = [
     { path: '/registerUser', component: Register, name: 'register user' },
     { path: '/loginUser', component: Login, name: 'login user' },
     { path: '/home', component: Home, name: 'home'},
+    { path: '/companyListings/:companyId', component: CompanyListings, name: 'company listings' },
     { path: '/registerCompany', component: CompanyRegister, name: 'register company' },
     { path: '/loginCompany', component: CompanyLogin, name: 'login company' },
     { path: '/uploadListing', component: UploadListing, name: 'upload listing', meta:{role: 'company'} },
