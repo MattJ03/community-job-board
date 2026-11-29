@@ -2,7 +2,7 @@
     <div class="listing-card" @click="moveToListingInfo">
         <div class="top-listing">
             <div class="img-wrapper">
-                <img :src="props.listing.company?.logo ? `/storage/${props.listing.company.logo}` : defaultLogo" alt="logo" class="company-logo"/>
+                <img :src="props.listing.company?.logo ? `/storage/${props.listing.company.logo}` : defaultLogo" @click.stop="moveToCompanyListings()" alt="logo" class="company-logo"/>
             </div>
             <div class="title-company">
             <span class="listing-title"> {{ props.listing.title }} </span>
@@ -36,7 +36,7 @@
     </div>
 </template>
 <script setup>
-import { ref, reactive, computed } from "vue";
+import { ref, reactive, computed, watch } from "vue";
 import defaultLogo from '../assets/dafaultLogo.png';
 import laptop from '../assets/laptop.png';
 import building from '../assets/building.png';
@@ -54,6 +54,8 @@ const props = defineProps({
         required: true,
     }
 });
+const companyId = ref(props.listing.company.id);
+console.log(companyId.value);
 
 function payFormat(payment) {
     return Intl.NumberFormat('en-gb', {
@@ -75,6 +77,22 @@ const moveToListingInfo = async () => {
        error.value = err.response?.data?.message || 'failed to fetch listing';
    }
    loading.value = false;
+}
+
+const moveToCompanyListings = async () => {
+    loading.value = true;
+    try {
+        await router.push({
+            name: 'company listings',
+            params: { companyId: props.listing.company.id }
+            },
+        )
+        console.log('company id ' + props.listing.company.id);
+    } catch (err) {
+        error.value = error.response?.data?.message || 'failed to move to company listings';
+    } finally {
+        loading.value = false;
+    }
 }
 </script>
 <style scoped>
