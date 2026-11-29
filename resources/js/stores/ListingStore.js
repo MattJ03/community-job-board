@@ -7,6 +7,7 @@ export const useListingStore = defineStore('listings', () => {
     const error = ref('');
     const totalListings = ref([]);
     const listing = ref('');
+    const companyListings = ref([]);
 
     const getAllListings = async (filters = {}) => {
         loading.value = true;
@@ -55,14 +56,28 @@ export const useListingStore = defineStore('listings', () => {
         }
     }
 
+    const getCompanyListings = async (id) => {
+        loading.value = true;
+        try {
+            const res = await api.get(`companyListings`);
+            companyListings.value = res.data.listings.data;
+        } catch (err) {
+            error.value = error.response?.data?.message || 'failed to get company listings';
+        }  finally {
+            loading.value = false;
+        }
+    }
+
     return {
         loading,
         error,
         totalListings,
         listing,
+        companyListings,
         getAllListings,
         storeListing,
         showListing,
+        getCompanyListings,
     };
 
 });
