@@ -144,4 +144,25 @@ class ListingControllerTest extends TestCase
         $response->assertStatus(200);
     }
 
+    public function test_company_listings_doesnt_return_other_companies_listings(): void {
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        $company1 = Company::factory()->create();
+        $company2 = Company::factory()->create();
+
+        $listings1 = Listing::factory()->count(2)->create([
+            'company_id' => $company1->id,
+            'status' => 'online',
+        ]);
+
+        $listings2 = Listing::factory()->count(2)->create([
+            'company_id' => $company2->id,
+        ]);
+
+        $response = $this->getJson('/api/companyListings?companyId=' . $company1->id);
+        $response->assertStatus(200);
+        $response->assertJsonCount(2, 'listings.data');
+    }
+
 }
