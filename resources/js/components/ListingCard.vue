@@ -86,8 +86,7 @@ const moveToCompanyListings = async () => {
             name: 'company listings',
             params: { companyId: props.listing.company.id }
             },
-        )
-        console.log('company id ' + props.listing.company.id);
+        );
     } catch (err) {
         error.value = error.response?.data?.message || 'failed to move to company listings';
     } finally {
