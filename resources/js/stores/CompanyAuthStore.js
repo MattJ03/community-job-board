@@ -8,6 +8,7 @@ export const useCompanyAuthStore = defineStore('companies', () => {
    const company = ref(null);
    const token = ref(localStorage.getItem('token'));
    const accountType = ref(null);
+   const currentCompany = ref('');
 
    const registerCompany = async (payload) => {
        loading.value = true;
@@ -51,15 +52,29 @@ export const useCompanyAuthStore = defineStore('companies', () => {
        }
    }
 
+   const getCompany = async (id) => {
+       loading.value = true;
+       try {
+           const res = await api.get(`getCompany/${id}`);
+           currentCompany.value = res.data.company;
+       } catch (err) {
+           error.value = error.response?.data?.message || 'failed to get the current company';
+       } finally {
+           loading.value = false;
+       }
+   }
+
    return {
        loading,
        error,
        company,
        token,
        accountType,
+       currentCompany,
        registerCompany,
        loginCompany,
        getCurrentAccount,
+       getCompany,
    };
 });
 
