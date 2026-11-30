@@ -20,7 +20,12 @@ class Company extends Authenticatable
         return 'company';
     }
 
+    public function listings() {
+        return $this->hasMany(Listing::class);
+    }
+
     public function industries() {
         return $this->belongsTo(Industry::class, 'industry');
     }
+
 }

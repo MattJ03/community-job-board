@@ -15,10 +15,13 @@
 import { ref, reactive, computed, onMounted } from 'vue';
 import NavBar from "../components/NavBar.vue";
 import router from "../router/index.js";
+import { useRoute } from "vue-router";
+import { useCompanyAuthStore } from "../stores/CompanyAuthStore.js";
 
 const loading = ref(false);
 const error = ref('');
-
+const companyStore = useCompanyAuthStore();
+const route = useRoute();
 const moveToHome = async () => {
     loading.value = true;
     try {
@@ -31,6 +34,10 @@ const moveToHome = async () => {
         loading.value = false;
     }
 }
+
+onMounted(async () => {
+    await companyStore.getCompany(route.params.companyId);
+})
 
 </script>
 <style scoped>
