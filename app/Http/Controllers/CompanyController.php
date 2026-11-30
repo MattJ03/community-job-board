@@ -88,6 +88,9 @@ class CompanyController extends Controller
 
     }
 
-
-
+    public function getCompany(Company $company) {
+        return response()->json([
+            'company' => $company->load('listings'),
+        ]);
+    }
 }
