@@ -12,19 +12,22 @@
                 <div class="company-key-info">
                     <span class="company-industry-value"> {{ companyStore.currentCompany.industry }}</span>
                     <div class="company-info-field">
-                        <img :src="employeesnum" class="employees-num-img"/>
+                        <img :src="employeesnum" class="employees-num-img" alt="employee number"/>
                         <span class="company-info-value"> {{ companyStore.currentCompany.number_of_employees }} employees</span>
                     </div>
                     <div class="company-info-field">
-                        <img :src="briefcase" class="employees-num-img"/>
+                        <img :src="briefcase" class="employees-num-img" alt="briefcase"/>
                         <span class="company-info-value"> {{ companyStore.currentCompany.listings?.length }} openings</span>
                     </div>
                 </div>
             </div>
         </div>
         <div class="search-filter-wrapper">
+            <div class="search-wrapper">
+                <img :src="searchImg" class="search-img" alt="magnifyglass"/>
             <input type="text" class="search-input" placeholder="search listings by company"}}/>
-        </div>
+            </div>
+            </div>
     </div>
     </div>
 </template>
@@ -37,6 +40,7 @@ import { useCompanyAuthStore } from "../stores/CompanyAuthStore.js";
 import defaultLogo from '../assets/dafaultLogo.png';
 import employeesnum from '../assets/employeesnum.png';
 import briefcase from '../assets/briefcase.png';
+import searchImg from '../assets/searchImg.png';
 
 
 const loading = ref(false);
@@ -140,6 +144,18 @@ onMounted(async () => {
     width: 50%;
 
 }
+.search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+}
+.search-img {
+    position: absolute;
+    padding-left: 12px;
+    height: 16px;
+    width: 16px;
+}
 .search-input {
     display: flex;
     width: 50%;
@@ -147,6 +163,6 @@ onMounted(async () => {
     font-size: 15px;
     border-top-left-radius: 30px;
     border-bottom-left-radius: 30px;
-    padding-left: 8px;
+    padding-left: 34px;
 }
 </style>
