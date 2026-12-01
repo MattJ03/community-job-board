@@ -10,17 +10,20 @@
             <div class="company-info">
             <h1 class="company-name"> {{ companyStore.currentCompany.name}}</h1>
                 <div class="company-key-info">
-                    <span class="company-industry-value">gweewg</span>
+                    <span class="company-industry-value"> {{ companyStore.currentCompany.industry }}</span>
                     <div class="company-info-field">
                         <img :src="employeesnum" class="employees-num-img"/>
                         <span class="company-info-value"> {{ companyStore.currentCompany.number_of_employees }} employees</span>
                     </div>
                     <div class="company-info-field">
                         <img :src="briefcase" class="employees-num-img"/>
-                        <span class="company-info-value"> {{ companyStore.currentCompany.listings}}</span>
+                        <span class="company-info-value"> {{ companyStore.currentCompany.listings?.length }} openings</span>
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="search-filter-wrapper">
+            <input type="text" class="search-input" placeholder="search listings by company"}}/>
         </div>
     </div>
     </div>
@@ -130,5 +133,20 @@ onMounted(async () => {
 .company-info-value {
     font-size: 16px;
     color: #f7fafc;
+}
+.search-filter-wrapper {
+    margin-left: 18px;
+    margin-top: 32px;
+    width: 50%;
+
+}
+.search-input {
+    display: flex;
+    width: 50%;
+    height: 45px;
+    font-size: 15px;
+    border-top-left-radius: 30px;
+    border-bottom-left-radius: 30px;
+    padding-left: 8px;
 }
 </style>
