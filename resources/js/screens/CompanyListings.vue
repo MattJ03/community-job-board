@@ -10,8 +10,15 @@
             <div class="company-info">
             <h1 class="company-name"> {{ companyStore.currentCompany.name}}</h1>
                 <div class="company-key-info">
-                    <span>gweewg</span>
-                    <span> hey</span>
+                    <span class="company-industry-value">gweewg</span>
+                    <div class="company-info-field">
+                        <img :src="employeesnum" class="employees-num-img"/>
+                        <span class="company-info-value"> {{ companyStore.currentCompany.number_of_employees }} employees</span>
+                    </div>
+                    <div class="company-info-field">
+                        <img :src="briefcase" class="employees-num-img"/>
+                        <span class="company-info-value"> {{ companyStore.currentCompany.listings}}</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -25,6 +32,8 @@ import router from "../router/index.js";
 import { useRoute } from "vue-router";
 import { useCompanyAuthStore } from "../stores/CompanyAuthStore.js";
 import defaultLogo from '../assets/dafaultLogo.png';
+import employeesnum from '../assets/employeesnum.png';
+import briefcase from '../assets/briefcase.png';
 
 
 const loading = ref(false);
@@ -91,6 +100,7 @@ onMounted(async () => {
 }
 .company-name {
     color: #f7fafc;
+    font-size: 40px;
 }
 .company-info {
     display: flex;
@@ -98,6 +108,27 @@ onMounted(async () => {
 }
 .company-key-info {
     display: flex;
+    gap: 30px;
     flex-direction: row;
+}
+.company-industry-value {
+    font-size: 16px;
+    padding: 6px 10px;
+    color: #f7fafc;
+    border: 1px solid #f7fafc;
+    border-radius: 18px;
+}
+.company-info-field {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 6px;
+}
+.employees-num-img {
+    height: 24px;
+}
+.company-info-value {
+    font-size: 16px;
+    color: #f7fafc;
 }
 </style>
