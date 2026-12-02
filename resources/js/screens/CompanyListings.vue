@@ -291,4 +291,26 @@ const clearFilters = async () => {
 .no-listings-text {
 
 }
+@media(max-width: 900px) {
+    .company-details-header {
+        gap: 6px;
+        margin-left: 8px;
+    }
+    .img-wrapper {
+        height: 60px;
+        width: 80px;
+        border-radius: 30px;
+    }
+    .company-img {
+        height: 100%;
+        width: 100%;
+    }
+    .company-key-info {
+        gap: 8px;
+    }
+    .company-name {
+        font-size: 26px;
+    }
+}
+
 </style>
