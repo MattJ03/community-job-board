@@ -36,11 +36,19 @@
             <button class="search-btn">Search</button>
             </div>
     </div>
+        <div class="listing-row">
+            <ListingCard
+                v-for="listing in listingsStore.companyListings"
+                :listing="listing"
+                id="listing.id"
+                />
+        </div>
     </div>
 </template>
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue';
 import NavBar from "../components/NavBar.vue";
+import ListingCard from "../components/ListingCard.vue";
 import router from "../router/index.js";
 import { useRoute } from "vue-router";
 import { useCompanyAuthStore } from "../stores/CompanyAuthStore.js";
@@ -85,6 +93,7 @@ onMounted(async () => {
 <style scoped>
 .container {
     display: flex;
+    flex-direction: column;
     width: 100%;
 }
 .top-container {
@@ -93,6 +102,7 @@ onMounted(async () => {
     background-color: #0F172A;
     height: 25%;
     width: 100%;
+    padding-bottom: 20px;
 }
 .all-jobs-text {
     border-bottom: 1px solid #ffffff;
@@ -186,6 +196,9 @@ onMounted(async () => {
     border-top-left-radius: 30px;
     border-bottom-left-radius: 30px;
     padding-left: 34px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
 }
 .filter-wrapper {
     position: relative;
@@ -229,5 +242,14 @@ onMounted(async () => {
 .search-btn:hover {
     background-color: #0000B3;
     cursor: pointer;
+}
+.listing-row {
+    display: grid;
+    width: 99%;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 50px;
+    margin-top: 30px;
+    padding-left: 12px;
+    padding-right: 12px;
 }
 </style>
