@@ -329,10 +329,19 @@ const clearFilters = async () => {
     }
     .search-filter-wrapper {
         margin-left: 8px;
+        width: 96%;
     }
-
+    .search-wrapper {
+        width: 40%;
+    }
     .listing-row {
         gap: 16px;
+    }
+    .clear-filters {
+        display: none;
+    }
+    .filter-wrapper {
+        width: 40%;
     }
 }
 
