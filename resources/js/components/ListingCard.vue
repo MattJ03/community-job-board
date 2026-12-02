@@ -1,5 +1,6 @@
 <template>
     <div class="listing-card" @click="moveToListingInfo">
+        <div class="top-row">
         <div class="top-listing">
             <div class="img-wrapper">
                 <img :src="props.listing.company?.logo ? `/storage/${props.listing.company.logo}` : defaultLogo" @click.stop="moveToCompanyListings()" alt="logo" class="company-logo"/>
@@ -8,6 +9,8 @@
             <span class="listing-title"> {{ props.listing.title }} </span>
                 <span class="listing-company"> {{ props.listing.company.name }}</span>
             </div>
+        </div>
+            <span class="posted-info"> {{ dayjs(props.listing.created_at).from() }}</span>
         </div>
         <div class="location-info">
         <div class="work-from-location" v-if="props.listing.work_from === 'remote'">
@@ -44,6 +47,10 @@ import hybrid from '../assets/hybrid.png';
 import bluelocation from '../assets/bluelocation.png';
 import router from "../router/index.js";
 import { useListingStore } from "../stores/ListingStore.js";
+import dayjs from "dayjs";
+import RelativeTime from 'dayjs/plugin/relativeTime.js'
+
+dayjs.extend(RelativeTime);
 
 const loading = ref(false);
 const error = ref('');
@@ -110,6 +117,11 @@ const moveToCompanyListings = async () => {
     border: 1px solid #ffffff;
     transform: scale(1.05);
 }
+.top-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
 .top-listing {
     display: flex;
     flex-direction: row;
@@ -140,6 +152,12 @@ const moveToCompanyListings = async () => {
 .listing-company {
     padding-top: 4px;
     font-size: 16px;
+}
+.posted-info {
+    padding-right: 10px;
+    padding-top: 10px;
+    color: #f7fafc;
+    font-size: 15px;
 }
 .laptop-img {
     height: 22px;
