@@ -292,13 +292,17 @@ const clearFilters = async () => {
 
 }
 @media(max-width: 900px) {
+    .all-jobs-text {
+        margin-left: 8px;
+    }
     .company-details-header {
         gap: 6px;
+        width: 96%;
         margin-left: 8px;
     }
     .img-wrapper {
         height: 60px;
-        width: 80px;
+        width: 70px;
         border-radius: 30px;
     }
     .company-img {
@@ -306,10 +310,29 @@ const clearFilters = async () => {
         width: 100%;
     }
     .company-key-info {
-        gap: 8px;
+        gap: 4px;
+
     }
     .company-name {
         font-size: 26px;
+    }
+    .company-industry-value {
+        font-size: 15px;
+        padding: 4px 8px;
+
+    }
+    .company-info-value {
+        font-size: 15px;
+    }
+    .employees-num-img {
+        height: 18px;
+    }
+    .search-filter-wrapper {
+        margin-left: 8px;
+    }
+
+    .listing-row {
+        gap: 16px;
     }
 }
 
