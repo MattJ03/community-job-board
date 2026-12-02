@@ -43,6 +43,7 @@
                 :listing="listing"
                 id="listing.id"
                 />
+            <h1 class="no-listings-text" v-if="listingsStore.companyListings <= 1">No listings for {{ companyStore.currentCompany.name }} for these filters. </h1>
         </div>
     </div>
 </template>
@@ -286,5 +287,8 @@ const clearFilters = async () => {
     margin-top: 30px;
     padding-left: 12px;
     padding-right: 12px;
+}
+.no-listings-text {
+
 }
 </style>
