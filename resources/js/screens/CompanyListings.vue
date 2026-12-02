@@ -44,6 +44,7 @@ import NavBar from "../components/NavBar.vue";
 import router from "../router/index.js";
 import { useRoute } from "vue-router";
 import { useCompanyAuthStore } from "../stores/CompanyAuthStore.js";
+import { useListingStore } from "../stores/ListingStore.js";
 import defaultLogo from '../assets/dafaultLogo.png';
 import employeesnum from '../assets/employeesnum.png';
 import briefcase from '../assets/briefcase.png';
@@ -53,6 +54,7 @@ import location from '../assets/location.png';
 const loading = ref(false);
 const error = ref('');
 const companyStore = useCompanyAuthStore();
+const listingsStore = useListingStore();
 const route = useRoute();
 const counties = ['Fermanagh', 'Antrim', 'Tyrone', 'Londonderry', 'Armagh', 'Down'];
 
@@ -75,7 +77,9 @@ const moveToHome = async () => {
 
 onMounted(async () => {
     await companyStore.getCompany(route.params.companyId);
-})
+    await listingsStore.getCompanyListings(route.params.companyId);
+
+});
 
 </script>
 <style scoped>

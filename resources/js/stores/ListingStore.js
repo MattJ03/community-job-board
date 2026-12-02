@@ -61,10 +61,12 @@ export const useListingStore = defineStore('listings', () => {
         try {
             const res = await api.get(`companyListings`, {
                 params: {
+                    companyId: id,
                     filters: filters,
                 },
             });
             companyListings.value = res.data.listings.data;
+            console.log('company listings length ' + companyListings.value.length);
         } catch (err) {
             error.value = error.response?.data?.message || 'failed to get company listings';
         }  finally {

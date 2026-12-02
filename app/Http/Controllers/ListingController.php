@@ -187,10 +187,10 @@ class ListingController extends Controller
         }
 
 
-        $companyListings = $listings->with('company')->orderBy('created_at', 'desc')->paginate(26);
+        $listings = $listings->orderBy('created_at', 'desc')->with('company')->paginate(16);
 
         return response()->json([
-            'listings' => $companyListings,
+            'listings' => $listings,
             'message' => 'listings returned',
         ]);
     }
