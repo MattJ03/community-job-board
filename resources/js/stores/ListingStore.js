@@ -62,7 +62,7 @@ export const useListingStore = defineStore('listings', () => {
             const res = await api.get(`companyListings`, {
                 params: {
                     companyId: id,
-                    filters: filters,
+                    ...filters,
                 },
             });
             companyListings.value = res.data.listings.data;

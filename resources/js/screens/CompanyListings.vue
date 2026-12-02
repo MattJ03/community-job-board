@@ -33,7 +33,7 @@
                     <option v-for="county in counties"> {{ county }}</option>
                 </select>
             </div>
-            <button class="search-btn">Search</button>
+            <button class="search-btn" @click="applyFilters()">Search</button>
             </div>
     </div>
         <div class="listing-row">
@@ -58,6 +58,7 @@ import employeesnum from '../assets/employeesnum.png';
 import briefcase from '../assets/briefcase.png';
 import searchImg from '../assets/searchImg.png';
 import location from '../assets/location.png';
+import api from "../axios.js";
 
 const loading = ref(false);
 const error = ref('');
@@ -89,6 +90,19 @@ onMounted(async () => {
 
 });
 
+const applyFilters = async () => {
+    try{
+    await listingsStore.getCompanyListings(route.params.companyId, {
+        location: filters.location || null,
+        search: filters.search || null,
+    });
+        } catch(err) {
+        error.value = error.response?.data?.message || 'failed to get filtered listings';
+    }
+    finally {
+        loading.value = false;
+    }
+}
 </script>
 <style scoped>
 .container {

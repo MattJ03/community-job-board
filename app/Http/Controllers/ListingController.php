@@ -177,6 +177,7 @@ class ListingController extends Controller
         if($request->filled('min_hourly')) {
             $listings->where('hourly', '>=', $request->min_hourly);
         }
+
         if($request->filled('search')) {
             $search = $request->query('search');
             $listings->where(function ($query) use ($search) {
