@@ -34,6 +34,7 @@
                 </select>
             </div>
             <button class="search-btn" @click="applyFilters()">Search</button>
+            <button class="clear-filters" @click="clearFilters()">Clear</button>
             </div>
     </div>
         <div class="listing-row">
@@ -102,6 +103,12 @@ const applyFilters = async () => {
     finally {
         loading.value = false;
     }
+}
+
+const clearFilters = async () => {
+    filters.location = null;
+    filters.search = null;
+    await listingsStore.getCompanyListings(route.params.companyId);
 }
 </script>
 <style scoped>
@@ -256,6 +263,20 @@ const applyFilters = async () => {
 .search-btn:hover {
     background-color: #0000B3;
     cursor: pointer;
+}
+.clear-filters {
+    height: 45px;
+    margin-left: 12px;
+    color: #f7fafc;
+    font-size: 16px;
+    border-radius: 30px;
+    border: 1px solid #ff0038;
+    background-color: #ff0038;
+    padding: 8px 12px;
+}
+.clear-filters:hover {
+    cursor: pointer;
+    background-color: #B00020;
 }
 .listing-row {
     display: grid;
