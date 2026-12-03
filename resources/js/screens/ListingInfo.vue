@@ -95,7 +95,7 @@
             key="listing.id"
             />
             <div class="more-listings-square">
-
+                hkghkjjk
             </div>
         </div>
     </div>
@@ -408,10 +408,20 @@ function formatPay(pay) {
         padding-bottom: 20px;
     }
     .more-listings-square {
-        width: 99%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;width: 90%;
         flex-shrink: 0;
+
+        height: 264px;
+
+        background-color: #0F172A;
         border: 1px solid #0F172A;
-        border-radius: 12px;
+        transition: transform 0.3ms ease-in-out;
+        border-radius: 10px;
+        padding-bottom: 20px;
+        color: white;
     }
 }
 </style>

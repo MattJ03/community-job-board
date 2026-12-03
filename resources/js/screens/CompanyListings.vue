@@ -116,13 +116,13 @@ const clearFilters = async () => {
 const getMoreListings = async () => {
     if(loading.value) return;
     loading.value = true;
+    page.value++;
     try {
         await listingsStore.getCompanyListings(route.params.compantyId, {
             location: filters.location || null,
             search: filters.search || null,
             page: page.value,
         });
-        page.value++;
     } catch(err) {
         error.value = err.response?.data?.message || 'failed to get more listings';
     }
