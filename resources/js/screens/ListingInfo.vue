@@ -95,7 +95,9 @@
             key="listing.id"
             />
             <div class="more-listings-square">
-                hkghkjjk
+                <img :src="logo" class="logo-more-listings" alt="logo"/>
+                <span class="view-more-text">See more listings?</span>
+                <button class="more-listings-btn" @click="returnToHome()">More</button>
             </div>
         </div>
     </div>
@@ -108,9 +110,11 @@ import ListingCard from "../components/ListingCard.vue";
 import NavBar from "../components/NavBar.vue";
 import defaultLogo from '../assets/dafaultLogo.png';
 import clock from '../assets/clock.png';
+import logo from '../assets/logo.png';
 import dayjs from "dayjs";
 import RelativeTime from 'dayjs/plugin/relativeTime.js';
 import lightening from '../assets/lightening.png';
+import router from "../router/index.js";
 
 
 dayjs.extend(RelativeTime);
@@ -151,6 +155,22 @@ function formatPay(pay) {
         style: "currency",
         currency: 'GBP'
     }).format(pay)
+}
+
+const returnToHome = async () => {
+    loading.value = true;
+    try {
+        await router.push({
+            name: 'home',
+        });
+        window.scrollTo({
+            top: 0,
+        });
+    } catch(err) {
+        error.value = error.response?.data?.message || 'failed to return to home';
+    } finally {
+        loading.value = false;
+    }
 }
 </script>
 <style scoped>
@@ -422,6 +442,24 @@ function formatPay(pay) {
         border-radius: 10px;
         padding-bottom: 20px;
         color: white;
+        gap: 16px;
+    }
+    .view-more-text {
+        font-size: 20px;
+        margin-top: 20px;
+    }
+    .logo-more-listings {
+        height: 64px;
+
+    }
+    .more-listings-btn {
+        width: 30%;
+        height: 45px;
+        background-color: #0000B3;
+        color: #f7fafc;
+        border: 1px solid #0000ff;
+        border-radius: 20px;
+        font-size: 16px;
     }
 }
 </style>
