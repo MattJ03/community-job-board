@@ -446,10 +446,11 @@ const returnToHome = async () => {
     }
     .view-more-text {
         font-size: 20px;
-        margin-top: 20px;
+        margin-top: 2px;
     }
     .logo-more-listings {
         height: 64px;
+
 
     }
     .more-listings-btn {
