@@ -65,7 +65,13 @@ export const useListingStore = defineStore('listings', () => {
                     ...filters,
                 },
             });
-            companyListings.value = res.data.listings.data;
+            const newItems = res.data.listings.data;
+            const currentPage = filters.page || 1;
+            if(currentPage === 1) {
+                companyListings.value = newItems;
+            } else {
+                companyListings.value = [ ...companyListings.value, ... newItems];
+            }
             console.log('company listings length ' + companyListings.value.length);
         } catch (err) {
             error.value = error.response?.data?.message || 'failed to get company listings';

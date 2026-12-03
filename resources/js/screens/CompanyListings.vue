@@ -25,7 +25,8 @@
         <div class="search-filter-wrapper">
             <div class="search-wrapper">
                 <img :src="searchImg" class="search-img" alt="magnifyglass"/>
-            <input type="text" class="search-input" v-model="filters.search" placeholder="search listings by company"/>
+            <input type="text" class="search-input" v-model="filters.search" placeholder="search..."/>
+                <img :src="x" class="x-img" @click="clearFilters()" alt="x"/>
             </div>
             <div class="filter-wrapper">
                 <img :src="location" class="location-img" alt="pinpoint"/>
@@ -60,13 +61,14 @@ import employeesnum from '../assets/employeesnum.png';
 import briefcase from '../assets/briefcase.png';
 import searchImg from '../assets/searchImg.png';
 import location from '../assets/location.png';
-import api from "../axios.js";
+import x from '../assets/x.png';
 
 const loading = ref(false);
 const error = ref('');
 const companyStore = useCompanyAuthStore();
 const listingsStore = useListingStore();
 const route = useRoute();
+let page = ref(1);
 const counties = ['Fermanagh', 'Antrim', 'Tyrone', 'Londonderry', 'Armagh', 'Down'];
 
 const filters = reactive({
@@ -110,6 +112,32 @@ const clearFilters = async () => {
     filters.location = null;
     filters.search = null;
     await listingsStore.getCompanyListings(route.params.companyId);
+}
+
+const getMoreListings = async () => {
+
+    if(loading.value) return;
+    loading.value = true;
+    try {
+        await listingsStore.getAllListings({
+            location: filters.location || null,
+            search: filters.search || null,
+            page: page.value,
+        });
+        page.value++;
+    } catch(err) {
+        error.value = err.response?.data?.message || 'failed to get more listings';
+    }
+    finally {
+        loading.value = false;
+    }
+}
+
+
+window.onscroll = () => {
+    if(window.innerHeight + window.scrollY >= document.body.offsetHeight) {
+        getMoreListings();
+    }
 }
 </script>
 <style scoped>
@@ -291,6 +319,9 @@ const clearFilters = async () => {
 .no-listings-text {
 
 }
+.x-img {
+    display: none;
+}
 @media(max-width: 900px) {
     .all-jobs-text {
         margin-left: 8px;
@@ -336,12 +367,24 @@ const clearFilters = async () => {
     }
     .listing-row {
         gap: 16px;
+        width: 96%;
+        padding-left: 6px;
+        padding-right: 6px;
     }
     .clear-filters {
         display: none;
     }
     .filter-wrapper {
         width: 40%;
+    }
+    .x-img {
+        display: flex;
+        position: absolute;
+        height: 15px;
+        right: 5px;
+    }
+    .x-img:hover {
+        cursor: pointer;
     }
 }
 
