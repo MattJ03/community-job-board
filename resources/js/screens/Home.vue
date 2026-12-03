@@ -108,6 +108,7 @@ const filterListings = async () => {
 
     if(loading.value) return;
     loading.value = true;
+    page.value++;
     try {
         await listingStore.getAllListings({
             location: filterDetails.location || null,
@@ -115,7 +116,6 @@ const filterListings = async () => {
             search: search.value || null,
            page: page.value,
         });
-        page.value++;
     } catch(err) {
         error.value = err.response?.data?.message || 'failed to get more listings';
     }

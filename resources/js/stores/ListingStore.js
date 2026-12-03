@@ -70,7 +70,7 @@ export const useListingStore = defineStore('listings', () => {
             if(currentPage === 1) {
                 companyListings.value = newItems;
             } else {
-                companyListings.value = [ ...companyListings.value, ... newItems];
+                companyListings.value = [...companyListings.value, ... newItems];
             }
             console.log('company listings length ' + companyListings.value.length);
         } catch (err) {

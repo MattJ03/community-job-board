@@ -94,6 +94,9 @@
             :listing="listing"
             key="listing.id"
             />
+            <div class="more-listings-square">
+
+            </div>
         </div>
     </div>
 </template>
@@ -349,6 +352,9 @@ function formatPay(pay) {
 .listings-row-mobile {
     display: none;
 }
+.more-listings-square {
+    display: none;
+}
 @media(max-width: 900px) {
 .container {
     flex-direction: column;
@@ -401,6 +407,11 @@ function formatPay(pay) {
         margin-top: 30px;
         padding-bottom: 20px;
     }
-
+    .more-listings-square {
+        width: 99%;
+        flex-shrink: 0;
+        border: 1px solid #0F172A;
+        border-radius: 12px;
+    }
 }
 </style>

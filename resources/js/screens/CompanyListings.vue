@@ -44,7 +44,6 @@
                 :listing="listing"
                 id="listing.id"
                 />
-            <h1 class="no-listings-text" v-if="listingsStore.companyListings <= 1">No listings for {{ companyStore.currentCompany.name }} for these filters. </h1>
         </div>
     </div>
 </template>
@@ -115,11 +114,10 @@ const clearFilters = async () => {
 }
 
 const getMoreListings = async () => {
-
     if(loading.value) return;
     loading.value = true;
     try {
-        await listingsStore.getAllListings({
+        await listingsStore.getCompanyListings(route.params.compantyId, {
             location: filters.location || null,
             search: filters.search || null,
             page: page.value,
