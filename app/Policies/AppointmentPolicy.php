@@ -38,7 +38,9 @@ class AppointmentPolicy
      */
     public function update(User $user, Appointment $appointment): bool
     {
-        return false;
+        if($user->id === $appointment->user_id) {
+            return true;
+        }
     }
 
     /**
