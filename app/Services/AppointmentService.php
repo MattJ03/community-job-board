@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Services;
+namespace App\Services;
 
 use Illuminate\Support\Facades\DB;
 use App\Models\Appointment;
@@ -10,7 +10,7 @@ use Illuminate\Validation\ValidationException;
 class AppointmentService {
 
     public function createAppointment($id, $data): Appointment {
-        DB::transaction(function () use ($id, $data) {
+        return DB::transaction(function () use ($id, $data) {
         $conflicts = Appointment::where('user_id', $id)
                                   ->where('status', '!=', 'cancelled')
              ->where(function ($query) use ($data) {
@@ -26,7 +26,7 @@ class AppointmentService {
             ]);
         }
 
-        return Appointment::create([
+       return Appointment::create([
             'user_id' => $id,
             'purpose' => $data['purpose'],
             'starts_at' => Carbon::parse($data['starts_at'])->utc(),
@@ -34,7 +34,11 @@ class AppointmentService {
             'notes' => $data['notes'],
             'status' => $data['status'],
         ]);
-
         });
+
+    }
+
+    public function updateAppointment() {
+
     }
 }

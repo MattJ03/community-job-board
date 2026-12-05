@@ -4,13 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\Appointment;
 use Illuminate\Http\Request;
+use App\Services\AppointmentService;
 
 class AppointmentController extends Controller
 {
 
-    public function storeAppointment(Request $request) {
+    public function storeAppointment(Request $request, AppointmentService $appointmentService) {
         $user = auth('sanctum')->user();
-
         $validatedData = $request->validate([
             'user_id' => 'required|exists:users,id',
             'purpose' => 'required|string',
@@ -19,5 +19,12 @@ class AppointmentController extends Controller
             'notes' => 'nullable|text',
         ]);
 
+        $appointment = $appointmentService->createAppointment($user->id, $validatedData);
+        $appointment->load('user');
+
+        return response()->json([
+            'appointment' => $appointment,
+            'message' => 'appointment created successfully',
+        ])
     }
 }
