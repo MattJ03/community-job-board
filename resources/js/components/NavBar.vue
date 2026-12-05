@@ -14,6 +14,8 @@
                 <div v-if="showAccountActions" class="user-account-actions">
                     <span @click="showPrefferedIndustries = true; showAccountActions = false;" v-if="accountType === 'user'">Preferred industries</span>
                     <div class="horizontal-line"></div>
+                    <span @click="moveToBookAppointment">Book appointment</span>
+                    <div class="horizontal-line"></div>
                 </div>
             </div>
             <span class="logout-user" @click="logout()" v-if="authStore.isLoggedIn">Log out</span>
@@ -101,8 +103,16 @@ const moveToUpload = async () => {
     await router.push({
         name: 'upload listing',
     });
+    loading.value = false;
 }
 
+const moveToBookAppointment = async () => {
+    loading.value = true;
+    await router.push({
+        name: 'book appointment',
+    });
+    loading.value = false;
+}
 const logout = async () => {
     loading.value = true;
     try {
