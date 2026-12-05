@@ -25,6 +25,6 @@ class AppointmentController extends Controller
         return response()->json([
             'appointment' => $appointment,
             'message' => 'appointment created successfully',
-        ])
+        ]);
     }
 }
