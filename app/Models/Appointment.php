@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Appointment extends Model
 {
-    protected $fillable = ['user_id', 'purpose', 'starts_at', 'ends_at', 'notes'];
+    protected $fillable = ['user_id', 'purpose', 'starts_at', 'ends_at', 'notes', 'status'];
 
     protected $casts = [
         'starts_at' => 'datetime:Y-m-d H:i:s',

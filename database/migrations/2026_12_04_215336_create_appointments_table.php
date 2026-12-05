@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('appointments', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained('users');
+            $table->string('purpose');
+            $table->date('starts_at');
+            $table->date('ends_at');
+            $table->string('status')->default('confirmed');
+            $table->text('notes')->nullable();
             $table->timestamps();
         });
     }
