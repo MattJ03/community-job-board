@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Carbon\Carbon;
 use App\Models\User;
 /**
- * @extends Factory<Appointment
+ * @extends Factory<Appointment>
  */
 class AppointmentFactory extends Factory
 {
@@ -23,6 +23,7 @@ class AppointmentFactory extends Factory
             'purpose' => fake()->sentence(),
             'starts_at' => Carbon::now(),
             'ends_at' => Carbon::now()->addHour(),
+            'status' => 'pending',
             'notes' => fake()->paragraph(),
         ];
     }
