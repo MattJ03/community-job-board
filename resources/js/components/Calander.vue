@@ -1,5 +1,12 @@
 <template>
-<div class="calender-container"></div>
+<div class="calender-container">
+    <div class="calender-grid">
+       <div class="weekdays">
+           <div v-for="day in weekdays"> {{ day }}</div>
+       </div>
+    </div>
+
+</div>
 </template>
 <script setup>
 import { ref, reactive, computed, watch } from 'vue';
@@ -7,6 +14,7 @@ import { ref, reactive, computed, watch } from 'vue';
 const today = new Date
 const currentMonth = ref(today.getMonth());
 const currentYear = ref(today.getFullYear());
+const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thur', 'Fri', 'Sat'];
 
 function daysInMonth() {
     const days = [];
@@ -39,6 +47,15 @@ function getPrevMonth() {
     display: flex;
     margin: 40px auto;
     width: 80%;
+    border-radius: 12px;
     border: 1px solid #0000ff;
+}
+.weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #000000;
 }
 </style>
