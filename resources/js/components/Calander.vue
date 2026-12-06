@@ -8,6 +8,23 @@ const today = new Date
 const currentMonth = ref(today.getMonth());
 const currentYear = ref(today.getFullYear());
 
+
+function getNextMonth() {
+    currentMonth.value++;
+    if(currentMonth.value > 11) {
+        currentMonth.value = 0;
+        currentYear.value++;
+    }
+}
+
+function getPrevMonth() {
+    currentMonth.value--;
+    if(currentMonth.value < 0) {
+        currentMonth.value = 11;
+        currentYear.value--;
+    }
+
+}
 </script>
 <style scoped>
 .calender-container {
