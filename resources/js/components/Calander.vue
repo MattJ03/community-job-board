@@ -8,7 +8,15 @@ const today = new Date
 const currentMonth = ref(today.getMonth());
 const currentYear = ref(today.getFullYear());
 
-
+function daysInMonth() {
+    const days = [];
+    const firstDay = new Date(currentYear.value, currentMonth.value, 1);
+    const lastDay = new Date(currentYear.value, currentMonth.value + 1, 0);
+    for(let i = 0; i < firstDay.getDay(); i++) days.push(null);
+    for(let d = 1; d <= lastDay.getDay(); d++) {
+        days.push(new Date(currentYear.value, currentMonth.value, d));
+    }
+}
 function getNextMonth() {
     currentMonth.value++;
     if(currentMonth.value > 11) {
