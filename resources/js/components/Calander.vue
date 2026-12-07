@@ -11,9 +11,16 @@
             <div v-for="(date, index) in daysInMonth"
                  :key="index"
                  class="day-cell"
+                 @click="selectDate(date)"
                  > {{ date ? date.getDate() : '' }} </div>
         </div>
 </div>
+    <div class="modal-overlay" v-if="showTimeSlotModal">
+    <div class="slot-modal" v-if="showTimeSlotModal">
+        <span class="modal-header">Available times</span>
+        <span class="modal-subheader"> {{ selectedDate }}</span>
+    </div>
+    </div>
 </template>
 <script setup>
 import { ref, reactive, computed, watch } from 'vue';
@@ -21,6 +28,7 @@ import { ref, reactive, computed, watch } from 'vue';
 const loading = ref(false);
 const error = ref(null);
 const selectedDate = ref(null);
+const showTimeSlotModal = ref(false);
 const bookingTime = ref('');
 const today = new Date
 const currentMonth = ref(today.getMonth());
@@ -54,7 +62,10 @@ const allPossibleSlots = computed(() => {
     }
     return slots;
 });
-
+watch(showTimeSlotModal, () => {
+    console.log(showTimeSlotModal.value);
+    console.log(selectedDate.value);
+});
 const monthName = computed(() => {
    return new Date(currentYear.value, currentMonth.value).toLocaleString('default', { month: 'long'})
 });
@@ -73,6 +84,10 @@ function getPrevMonth() {
         currentYear.value--;
     }
 
+}
+function selectDate(date) {
+    selectedDate.value = date;
+    showTimeSlotModal.value = !showTimeSlotModal.value;
 }
 </script>
 <style scoped>
@@ -121,5 +136,32 @@ function getPrevMonth() {
 .day-cell:hover {
     background-color: #334155;
 
+}
+.modal-overlay {
+    top: 0;
+    left: 0;
+    position: fixed;
+    background-color: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    z-index: 65;
+}
+.slot-modal {
+    display: flex;
+    flex-direction: column;
+    width: 45%;
+    background-color: #0F172A;
+    border-radius: 10px;
+    color: #f7fafc;
+    height: 500px;
+}
+.modal-header {
+    margin-left: 12px;
+    margin-top: 22px;
+    font-size: 24px;
 }
 </style>
