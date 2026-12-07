@@ -17,13 +17,26 @@
 </div>
     <div class="modal-overlay" v-if="showTimeSlotModal">
     <div class="slot-modal" v-if="showTimeSlotModal">
+        <div class="modal-headers">
         <span class="modal-header">Available times</span>
-        <span class="modal-subheader"> {{ selectedDate }}</span>
+        <span class="modal-subheader"> {{ useFormattedDate().formatDate(selectedDate) }}</span>
+        </div>
+        <div class="available-slots">
+            <div v-for="slot in allPossibleSlots"
+                 :key="slot"
+                 @click="selectTime(slot)"
+            class="time-slot"
+            :class="{ active: bookingTime === slot}"
+            >
+                {{ slot }}
+            </div>
+        </div>
     </div>
     </div>
 </template>
 <script setup>
 import { ref, reactive, computed, watch } from 'vue';
+import { useFormattedDate } from "../composobles/useFormattedDate.js";
 
 const loading = ref(false);
 const error = ref(null);
@@ -52,8 +65,8 @@ const allPossibleSlots = computed(() => {
    if(!selectedDate.value) return [];
     const slots = [];
 
-    for(let hour = 9; hour < 17; hour++) {
-        for(let min = 0; min < 30; min += 30) {
+    for(let hour = 9; hour < 19; hour++) {
+        for(let min = 0; min < 60; min += 30) {
             const hours = hour.toString().padStart(2, '0');
             const minutes = min.toString().padStart(2, '0');
             slots.push(`${hours}:${minutes}`);
@@ -88,6 +101,11 @@ function getPrevMonth() {
 function selectDate(date) {
     selectedDate.value = date;
     showTimeSlotModal.value = !showTimeSlotModal.value;
+}
+
+function selectTime(time){
+    bookingTime.value = time;
+
 }
 </script>
 <style scoped>
@@ -153,15 +171,51 @@ function selectDate(date) {
 .slot-modal {
     display: flex;
     flex-direction: column;
-    width: 45%;
-    background-color: #0F172A;
+    width: 40%;
+    background-color: #f7fafc;
     border-radius: 10px;
-    color: #f7fafc;
     height: 500px;
 }
-.modal-header {
-    margin-left: 12px;
+.modal-headers {
+    margin-left: 18px;
+    display: flex;
+    gap: 5px;
+    flex-direction: column;
     margin-top: 22px;
+}
+.modal-header {
     font-size: 24px;
+    color: #0F172A;
+}
+.modal-subheader {
+    color: #A9B4C7;
+    font-size: 18px;
+}
+.available-slots {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 85%;
+    margin: auto;
+    gap: 8px;
+    height: auto;
+
+    margin-top: 30px;
+}
+.time-slot {
+    font-size: 20px;
+    min-height: 0 20px;
+    border: 1px solid #0000B3;
+    padding: 8px 32px;
+    border-radius: 14px;
+}
+.time-slot:hover {
+    background-color: #0000ff;
+    color: #f7fafc;
+    cursor: pointer;
+}
+.time-slot.active {
+    background-color: #0000B3;
+    color: #f7fafc;
 }
 </style>
