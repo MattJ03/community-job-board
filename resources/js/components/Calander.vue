@@ -18,6 +18,10 @@
 <script setup>
 import { ref, reactive, computed, watch } from 'vue';
 
+const loading = ref(false);
+const error = ref(null);
+const selectedDate = ref(null);
+const bookingTime = ref('');
 const today = new Date
 const currentMonth = ref(today.getMonth());
 const currentYear = ref(today.getFullYear());
@@ -34,6 +38,21 @@ const daysInMonth = computed(() => {
     }
 
     return days;
+});
+
+const allPossibleSlots = computed(() => {
+   if(!selectedDate.value) return [];
+    const slots = [];
+
+    for(let hour = 9; hour < 17; hour++) {
+        for(let min = 0; min < 30; min += 30) {
+            const hours = hour.toString().padStart(2, '0');
+            const minutes = min.toString().padStart(2, '0');
+            slots.push(`${hours}:${minutes}`);
+
+        }
+    }
+    return slots;
 });
 
 const monthName = computed(() => {
@@ -60,11 +79,16 @@ function getPrevMonth() {
 .calender-container {
     display: flex;
     flex-direction: column;
-    margin: 40px auto;
-    width: 80%;
+    margin: 20px auto;
+    width: 75%;
     padding: 10px 20px;
     border-radius: 12px;
+    background-color: #1A2540;
     border: 1px solid #0000ff;
+}
+.month-year {
+    color: #f7fafc;
+    font-size: 20px;
 }
 .weekdays {
     display: grid;
@@ -72,23 +96,30 @@ function getPrevMonth() {
     text-align: center;
     font-weight: bold;
     margin-bottom: 10px;
-    color: #000000;
+    color: #f7fafc;
 }
 .calender-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 5px;
+    margin-top: 6px;
+    gap: 8px;
 }
 .day-cell {
-    aspect-ratio: 1 / 1;
-    background-color: #f0f0f0;
+    aspect-ratio: 4 / 4;
+    min-height: 56px;
+    background-color: #f7fafc;
     display: flex;
     justify-content: flex-start;
     align-items: flex-start;
     padding: 10px;
+    font-size: 18px;
     border-radius: 6px;
     cursor: pointer;
+    color: #000000;
     transition: background 0.2s;
+}
+.day-cell:hover {
+    background-color: #334155;
 
 }
 </style>
