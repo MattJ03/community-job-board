@@ -40,6 +40,9 @@
                 <span class="meeting-details-question">Any information we should know before the appointment?</span>
                 <textarea class="meeting-notes"></textarea>
             </div>
+            <div class="btn-wrapper">
+            <button class="submit-btn">Submit</button>
+            </div>
         </div>
     </div>
     </div>
@@ -257,5 +260,25 @@ function selectTime(time){
     height: 100px;
     border-radius: 8px;
     border: 1px solid #0000ff;
+    padding-left: 6px;
+}
+.btn-wrapper {
+    display: flex;
+    justify-content: right;
+    margin-top: 20px;
+    padding-bottom: 20px;
+}
+.submit-btn {
+    height: 50px;
+    padding: 0 20px;
+    background-color: #0000ff;
+    border-radius: 30px;
+    border: 1px solid #0000ff;
+    color: #f7fafc;
+    font-size: 16px;
+}
+.submit-btn:hover {
+    background-color: #0000B3;
+    cursor: pointer;
 }
 </style>
