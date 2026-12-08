@@ -31,6 +31,16 @@
                 {{ slot }}
             </div>
         </div>
+        <div class="details-of-meeting">
+            <div class="field">
+                <span class="meeting-details-question">Purpose of meeting</span>
+            <input type="text" class="purpose-text" maxlength="150"/>
+            </div>
+            <div class="field">
+                <span class="meeting-details-question">Any information we should know before the appointment?</span>
+                <textarea class="meeting-notes"></textarea>
+            </div>
+        </div>
     </div>
     </div>
 </template>
@@ -171,10 +181,11 @@ function selectTime(time){
 .slot-modal {
     display: flex;
     flex-direction: column;
+    height: auto;
     width: 40%;
     background-color: #f7fafc;
     border-radius: 10px;
-    height: 500px;
+    min-height: 500px;
 }
 .modal-headers {
     margin-left: 18px;
@@ -196,17 +207,17 @@ function selectTime(time){
     flex-direction: row;
     flex-wrap: wrap;
     width: 85%;
-    margin: auto;
-    gap: 8px;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 12px;
     height: auto;
-
     margin-top: 30px;
 }
 .time-slot {
     font-size: 20px;
-    min-height: 0 20px;
+
     border: 1px solid #0000B3;
-    padding: 8px 32px;
+    padding: 10px 32px;
     border-radius: 14px;
 }
 .time-slot:hover {
@@ -217,5 +228,34 @@ function selectTime(time){
 .time-slot.active {
     background-color: #0000B3;
     color: #f7fafc;
+}
+.details-of-meeting {
+    display: flex;
+    flex-direction: column;
+    width: 85%;
+    gap: 12px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 50px;
+}
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.meeting-details-question {
+    font-size: 18px;
+}
+.purpose-text {
+    border: 1px solid #0000ff;
+    min-height: 44px;
+    border-radius: 8px;
+    padding-left: 8px;
+    font-size: 15px;
+}
+.meeting-notes {
+    height: 100px;
+    border-radius: 8px;
+    border: 1px solid #0000ff;
 }
 </style>

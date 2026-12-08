@@ -14,7 +14,7 @@ class AppointmentController extends Controller
         $user = auth('sanctum')->user();
         $validatedData = $request->validate([
             'user_id' => 'required|exists:users,id',
-            'purpose' => 'required|string',
+            'purpose' => 'required|string|max:150',
             'starts_at' => 'required|date|after:today',
             'ends_at' => 'required|date|after:starts_at',
             'status' => 'nullable|string',
