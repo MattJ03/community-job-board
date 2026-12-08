@@ -2,7 +2,9 @@
 <div class="calender-container">
 
         <div class="month-nav">
+            <button class="prev-month-btn">Prev</button>
             <span class="month-year"> {{ monthName }} - {{ currentYear}}</span>
+            <button class="next-month-btn">Next</button>
         </div>
        <div class="weekdays">
            <div v-for="day in weekdays"> {{ day }}</div>
@@ -171,6 +173,28 @@ async function confirmBooking() {
     border: 1px solid #0000ff;
     padding-bottom: 30px;
 }
+.month-nav {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+.prev-month-btn {
+    background-color: #0000B3;
+    color: #f7fafc;
+    font-size: 15px;
+    padding: 8px 18px;
+    border: 1px solid #0000B3;
+    border-radius: 8px;
+}
+
+.next-month-btn {
+    background-color: #0000B3;
+    color: #f7fafc;
+    font-size: 15px;
+    padding: 8px 18px;
+    border: 1px solid #0000B3;
+    border-radius: 8px;
+}
 .month-year {
     color: #f7fafc;
     font-size: 20px;
@@ -181,6 +205,7 @@ async function confirmBooking() {
     text-align: center;
     font-weight: bold;
     margin-bottom: 10px;
+    margin-top: 20px;
     color: #f7fafc;
 }
 .calender-grid {
@@ -321,4 +346,5 @@ async function confirmBooking() {
     background-color: #0000B3;
     cursor: pointer;
 }
+
 </style>
