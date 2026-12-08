@@ -169,6 +169,7 @@ async function confirmBooking() {
     border-radius: 12px;
     background-color: #1A2540;
     border: 1px solid #0000ff;
+    padding-bottom: 30px;
 }
 .month-year {
     color: #f7fafc;
@@ -189,8 +190,8 @@ async function confirmBooking() {
     gap: 8px;
 }
 .day-cell {
-    aspect-ratio: 4 / 4;
-    min-height: 56px;
+    aspect-ratio: 3 / 3;
+    min-height: 55px;
     background-color: #f7fafc;
     display: flex;
     justify-content: flex-start;
@@ -264,6 +265,7 @@ async function confirmBooking() {
 .time-slot:hover {
     background-color: #0000ff;
     color: #f7fafc;
+    transition: 0.2s;
     cursor: pointer;
 }
 .time-slot.active {
