@@ -32,7 +32,7 @@ class AppointmentService {
             'starts_at' => Carbon::parse($data['starts_at'])->utc(),
             'ends_at' => Carbon::parse($data['ends_at'])->utc(),
             'notes' => $data['notes'],
-            'status' => $data['status'],
+            'status' => 'confirmed',
         ]);
         });
 

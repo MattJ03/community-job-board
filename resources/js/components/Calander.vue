@@ -34,14 +34,14 @@
         <div class="details-of-meeting">
             <div class="field">
                 <span class="meeting-details-question">Purpose of meeting</span>
-            <input type="text" class="purpose-text" maxlength="150"/>
+            <input type="text" class="purpose-text" v-model="purpose" maxlength="150"/>
             </div>
             <div class="field">
                 <span class="meeting-details-question">Any information we should know before the appointment?</span>
-                <textarea class="meeting-notes"></textarea>
+                <textarea class="meeting-notes" v-model="notes"></textarea>
             </div>
             <div class="btn-wrapper">
-            <button class="submit-btn">Submit</button>
+            <button class="submit-btn" @click="confirmBooking()">Submit</button>
             </div>
         </div>
     </div>
@@ -52,12 +52,13 @@ import { ref, reactive, computed, watch } from 'vue';
 import { useFormattedDate } from "../composobles/useFormattedDate.js";
 import { useAuthStore } from "../stores/AuthStore.js";
 import {storeToRefs} from "pinia";
-
+import { useAppointmentStore } from "../stores/AppointmentStore.js";
 
 
 const loading = ref(false);
 const error = ref(null);
 const authStore = useAuthStore();
+const appointmentStore = useAppointmentStore();
 const selectedDate = ref(null);
 const showTimeSlotModal = ref(false);
 const bookingTime = ref('');
@@ -96,7 +97,6 @@ const allPossibleSlots = computed(() => {
     return slots;
 });
 watch(showTimeSlotModal, () => {
-    console.log(showTimeSlotModal.value);
     console.log(selectedDate.value);
 });
 const monthName = computed(() => {
@@ -118,14 +118,17 @@ function getPrevMonth() {
     }
 
 }
-function selectDate(date) {
-    selectedDate.value = date;
+function selectDate(day) {
+    selectedDate.value = day;
     showTimeSlotModal.value = !showTimeSlotModal.value;
 }
 
 function selectTime(time){
     bookingTime.value = time;
 }
+setTimeout(() => {
+    console.log(selectedDate.value);
+}, 10000);
 
 async function confirmBooking() {
     if(!bookingTime.value) {
@@ -135,19 +138,20 @@ async function confirmBooking() {
 
     const year = selectedDate.value.getFullYear();
     const month = selectedDate.value.getMonth();
-    const day = selectedDate.value.getDay();
+    const day = selectedDate.value.getDate();
 
 
     const startsAt = new Date(Date.UTC(year, month, day, h, m, 0));
-    const endsAt = new Date(Date.UTC(year, month, day, h, m + 30, 0));
+    const endsAt = new Date(Date.UTC(year, month, day, h, m + 60, 0));
 
     const payload = {
-        user_id: user.value.id,
         purpose: purpose.value,
-        starts_at: startsAt,
-        ends_at: endsAt,
+        starts_at: startsAt.toISOString(),
+        ends_at: endsAt.toISOString(),
         notes: notes.value,
     };
+    await appointmentStore.storeBooking(payload);
+    showTimeSlotModal.value = false;
 }
 </script>
 <style scoped>

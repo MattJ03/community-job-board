@@ -13,7 +13,6 @@ class AppointmentController extends Controller
     public function storeAppointment(Request $request, AppointmentService $appointmentService) {
         $user = auth('sanctum')->user();
         $validatedData = $request->validate([
-            'user_id' => 'required|exists:users,id',
             'purpose' => 'required|string|max:150',
             'starts_at' => 'required|date|after:today',
             'ends_at' => 'required|date|after:starts_at',
