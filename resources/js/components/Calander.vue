@@ -50,9 +50,14 @@
 <script setup>
 import { ref, reactive, computed, watch } from 'vue';
 import { useFormattedDate } from "../composobles/useFormattedDate.js";
+import { useAuthStore } from "../stores/AuthStore.js";
+import {storeToRefs} from "pinia";
+
+
 
 const loading = ref(false);
 const error = ref(null);
+const authStore = useAuthStore();
 const selectedDate = ref(null);
 const showTimeSlotModal = ref(false);
 const bookingTime = ref('');
@@ -60,7 +65,7 @@ const today = new Date
 const currentMonth = ref(today.getMonth());
 const currentYear = ref(today.getFullYear());
 const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thur', 'Fri', 'Sat'];
-
+const { user } = storeToRefs(authStore);
 const daysInMonth = computed(() => {
     const days = [];
     const firstDay = new Date(currentYear.value, currentMonth.value, 1);
@@ -73,6 +78,8 @@ const daysInMonth = computed(() => {
 
     return days;
 });
+const purpose = ref('');
+const notes = ref('');
 
 const allPossibleSlots = computed(() => {
    if(!selectedDate.value) return [];
@@ -118,7 +125,29 @@ function selectDate(date) {
 
 function selectTime(time){
     bookingTime.value = time;
+}
 
+async function confirmBooking() {
+    if(!bookingTime.value) {
+        alert('select a booking tine');
+    }
+    const [h, m] = bookingTime.value.split(':').map(Number);
+
+    const year = selectedDate.value.getFullYear();
+    const month = selectedDate.value.getMonth();
+    const day = selectedDate.value.getDay();
+
+
+    const startsAt = new Date(Date.UTC(year, month, day, h, m, 0));
+    const endsAt = new Date(Date.UTC(year, month, day, h, m + 30, 0));
+
+    const payload = {
+        user_id: user.value.id,
+        purpose: purpose.value,
+        starts_at: startsAt,
+        ends_at: endsAt,
+        notes: notes.value,
+    };
 }
 </script>
 <style scoped>
