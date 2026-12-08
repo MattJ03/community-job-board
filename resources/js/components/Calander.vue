@@ -152,6 +152,11 @@ async function confirmBooking() {
     };
     await appointmentStore.storeBooking(payload);
     showTimeSlotModal.value = false;
+    selectedDate.value = null;
+    bookingTime.value = null;
+    purpose.value = null;
+    notes.value = null;
+
 }
 </script>
 <style scoped>
