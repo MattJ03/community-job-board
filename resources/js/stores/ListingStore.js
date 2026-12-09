@@ -24,7 +24,7 @@ export const useListingStore = defineStore('listings', () => {
             totalListings.value = [...totalListings.value, ...newItems];
                 }
         } catch (err) {
-            error.values = error.response?.data?.message || 'failed to get total listings';
+            error.value = err.response?.data?.message || 'failed to get total listings';
         }
         finally {
             loading.value = false;
