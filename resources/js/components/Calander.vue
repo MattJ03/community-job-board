@@ -14,6 +14,7 @@
                  :key="index"
                  class="day-cell"
                  @click="selectDate(date)"
+                 :class="{ disabled: isBeforeToday(date) }"
                  > {{ date ? date.getDate() : '' }} </div>
         </div>
 </div>
@@ -81,6 +82,16 @@ const daysInMonth = computed(() => {
 
     return days;
 });
+
+function isBeforeToday(dateDay) {
+    const target = new Date(dateDay);
+    target.setHours(0, 0, 0, 0);
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    return target < today;
+}
 const purpose = ref('');
 const notes = ref('');
 
@@ -121,6 +132,10 @@ function getPrevMonth() {
 
 }
 function selectDate(day) {
+
+    if(isBeforeToday(day)) {
+        return;
+    }
     selectedDate.value = day;
     showTimeSlotModal.value = !showTimeSlotModal.value;
 }
@@ -241,6 +256,11 @@ function closeTimeSLotModal() {
 }
 .day-cell:hover {
     background-color: #334155;
+
+}
+.day-cell.disabled {
+    background-color: #65676b;
+    cursor: not-allowed;
 
 }
 .modal-overlay {
