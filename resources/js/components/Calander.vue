@@ -29,7 +29,7 @@
                  :key="slot"
                  @click="selectTime(slot)"
             class="time-slot"
-            :class="{ active: bookingTime === slot}"
+            :class="{ active: bookingTime === slot,  disabled: isBeforeCurrentTime(slot) }"
             >
                 {{ slot }}
             </div>
@@ -65,11 +65,12 @@ const appointmentStore = useAppointmentStore();
 const selectedDate = ref(null);
 const showTimeSlotModal = ref(false);
 const bookingTime = ref('');
-const today = new Date
+const today = new Date;
 const currentMonth = ref(today.getMonth());
 const currentYear = ref(today.getFullYear());
 const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thur', 'Fri', 'Sat'];
 const { user } = storeToRefs(authStore);
+
 const daysInMonth = computed(() => {
     const days = [];
     const firstDay = new Date(currentYear.value, currentMonth.value, 1);
@@ -92,6 +93,18 @@ function isBeforeToday(dateDay) {
 
     return target < today;
 }
+
+function isBeforeCurrentTime(selectedTime) {
+    if (!selectedDate.value) return false;
+
+    const [hours, minutes] = selectedTime.split(':').map(Number);
+
+    const slotDate = new Date(selectedDate.value);
+    slotDate.setHours(hours, minutes, 0, 0);
+
+    return slotDate < new Date();
+}
+
 const purpose = ref('');
 const notes = ref('');
 
@@ -178,6 +191,7 @@ function closeTimeSLotModal() {
     purpose.value = null;
     notes.value = null;
 }
+
 </script>
 <style scoped>
 .calender-container {
@@ -327,6 +341,9 @@ function closeTimeSLotModal() {
 .time-slot.active {
     background-color: #0000B3;
     color: #f7fafc;
+}
+.time-slot.disabled {
+    background-color: #65676b;
 }
 .details-of-meeting {
     display: flex;
