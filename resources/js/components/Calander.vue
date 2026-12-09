@@ -154,6 +154,9 @@ function selectDate(day) {
 }
 
 function selectTime(time){
+    if(isBeforeCurrentTime(time)) {
+        return;
+    }
     bookingTime.value = time;
 }
 setTimeout(() => {
