@@ -2,9 +2,9 @@
 <div class="calender-container">
 
         <div class="month-nav">
-            <button class="prev-month-btn">Prev</button>
+            <button class="prev-month-btn" @click="getPrevMonth()">Prev</button>
             <span class="month-year"> {{ monthName }} - {{ currentYear}}</span>
-            <button class="next-month-btn">Next</button>
+            <button class="next-month-btn" @click="getNextMonth()">Next</button>
         </div>
        <div class="weekdays">
            <div v-for="day in weekdays"> {{ day }}</div>
@@ -17,7 +17,7 @@
                  > {{ date ? date.getDate() : '' }} </div>
         </div>
 </div>
-    <div class="modal-overlay" v-if="showTimeSlotModal">
+    <div class="modal-overlay" v-if="showTimeSlotModal" @click.self="closeTimeSLotModal()">
     <div class="slot-modal" v-if="showTimeSlotModal">
         <div class="modal-headers">
         <span class="modal-header">Available times</span>
@@ -153,12 +153,15 @@ async function confirmBooking() {
         notes: notes.value,
     };
     await appointmentStore.storeBooking(payload);
+  closeTimeSLotModal();
+}
+
+function closeTimeSLotModal() {
     showTimeSlotModal.value = false;
     selectedDate.value = null;
     bookingTime.value = null;
     purpose.value = null;
     notes.value = null;
-
 }
 </script>
 <style scoped>
@@ -176,24 +179,32 @@ async function confirmBooking() {
 .month-nav {
     display: flex;
     flex-direction: row;
+    padding-top: 12px;
     gap: 10px;
 }
 .prev-month-btn {
-    background-color: #0000B3;
+    background-color: #0000ff;
     color: #f7fafc;
     font-size: 15px;
     padding: 8px 18px;
     border: 1px solid #0000B3;
     border-radius: 8px;
 }
-
-.next-month-btn {
+.prev-month-btn:hover {
+    cursor: pointer;
     background-color: #0000B3;
+}
+.next-month-btn {
+    background-color: #0000ff;
     color: #f7fafc;
     font-size: 15px;
     padding: 8px 18px;
     border: 1px solid #0000B3;
     border-radius: 8px;
+}
+.next-month-btn:hover {
+    background-color: #0000B3;
+    cursor: pointer;
 }
 .month-year {
     color: #f7fafc;
