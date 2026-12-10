@@ -47,6 +47,7 @@ export const useListingStore = defineStore('listings', () => {
 
     const showListing = async (id) => {
         loading.value = true;
+        error.value = null;
         try {
             const res = await api.get(`showListing/${id}`);
             listing.value = res.data.listing;

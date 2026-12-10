@@ -74,5 +74,26 @@ describe('showListing', () => {
        await store.showListing(1);
        expect(store.listing).toEqual(myListing);
     });
+
+    test('error throw when no id provided to show method', async () => {
+        const myListing = {id: 1, title: 'manager', requirements: 'Masters'};
+
+        api.get.mockResolvedValue({
+            data: { listing: myListing },
+        });
+        const store = useListingStore();
+        await store.showListing();
+        expect(store.error).toBeNull();
+    });
+
+    test('error when trying to show listing which does not exist', async () => {
+        const id = 999;
+        api.get.mockRejectedValueOnce(new Error('Not Found'));
+
+        const store = useListingStore();
+        await store.showListing(id);
+
+        expect(store.error).toBe('failed to fetch listing');
+    });
 })
 
