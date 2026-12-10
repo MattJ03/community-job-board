@@ -10,13 +10,20 @@ describe('getAllListings', () => {
         vi.clearAllMocks();
     });
 
-    test('store the listings it receives', async () => {
+    test('set the total listings value to be the length of the array', async () => {
         api.get.mockResolvedValue({
             data: { listings: { data: [{id: 1}, {id: 2}, {id: 3} ]}},
         });
         const store = useListingStore();
         await store.getAllListings();
         expect(store.totalListings).toHaveLength(3);
-    })
+    });
 
-})
+    test('array is empty if no values', async () => {
+       api.get.mockResolvedValue();
+       const store = useListingStore();
+       await store.getAllListings();
+       expect(store.totalListings).toEqual([]);
+    });
+
+});
