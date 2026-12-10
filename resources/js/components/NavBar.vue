@@ -75,7 +75,7 @@ const showAccountActions = ref(false);
 const showAccountModal = ref(false);
 const showPrefferedIndustries = ref(false);
 const selectedIndustries = ref([]);
-
+const companyId = ref(null);
 const toggle = (id) => {
     const i = selectedIndustries.value.indexOf(id);
     if(i !== -1) selectedIndustries.value.splice(i, 1);
@@ -85,6 +85,10 @@ const toggle = (id) => {
 onMounted(async () => {
     const res = await api.get('me');
     accountType.value = res.data.account.account_type;
+    if(accountType.value === 'company') {
+        companyId.value = res.data.account.id;
+        console.log('company id is ' + companyId.value);
+    }
     authStore.name = res.data.account.name;
     firstLetter.value = authStore.name?.charAt('0').toUpperCase();
     await industryStore.getAllIndustries();
@@ -147,6 +151,19 @@ const storeUserPreferredIndustries = async () => {
     }
 }
 
+const moveTomyCompanyListings = async () => {
+    loading.value = true;
+    try {
+        await router.push({
+            name: 'company listings',
+            params: { companyId: companyId.value},
+        });
+    } catch (err) {
+        error.value = err.response?.data?.message || 'failed to move to my comany listings';
+    } finally {
+        loading.value = false;
+    }
+}
 
 </script>
 <style scoped>
