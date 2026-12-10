@@ -13,9 +13,11 @@
             <span class="my-account-btn" @click="showAccountActions = !showAccountActions"> {{ firstLetter }}</span>
                 <div v-if="showAccountActions" class="user-account-actions">
                     <span @click="showPrefferedIndustries = true; showAccountActions = false;" v-if="accountType === 'user'">Preferred industries</span>
-                    <div class="horizontal-line"></div>
-                    <span @click="moveToBookAppointment">Book appointment</span>
-                    <div class="horizontal-line"></div>
+                    <div v-if="accountType === 'user'" class="horizontal-line"></div>
+                    <span @click="moveToBookAppointment" v-if="accountType === 'user'">Book appointment</span>
+                    <div v-if="accountType === 'user'" class="horizontal-line"></div>
+                    <span @click="">Our listings</span>
+                    <div v-if="accountType === 'company'" class="horizontal-line"></div>
                 </div>
             </div>
             <span class="logout-user" @click="logout()" v-if="authStore.isLoggedIn">Log out</span>
@@ -144,6 +146,7 @@ const storeUserPreferredIndustries = async () => {
         loading.value = false;
     }
 }
+
 
 </script>
 <style scoped>
