@@ -54,4 +54,25 @@ describe('storeListing', () => {
         expect(api.post).toHaveBeenCalledWith('storeListing', payload);
         expect(store.error).toEqual('failed to store listing');
     });
+
 });
+
+describe('showListing', () => {
+    beforeEach(() => {
+        setActivePinia(createPinia());
+        vi.clearAllMocks();
+    });
+
+    test('show method sets the value of listing to fetched listing', async () => {
+       const myListing = {id: 1, title: 'manager', requirements: 'Masters'};
+       const id = 1;
+
+       api.get.mockResolvedValue({
+           data: { listing: myListing }
+       });
+       const store = useListingStore();
+       await store.showListing(1);
+       expect(store.listing).toEqual(myListing);
+    });
+})
+
