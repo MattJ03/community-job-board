@@ -4,13 +4,14 @@ import api from "../axios.js";
 
 export const useListingStore = defineStore('listings', () => {
     const loading = ref(false);
-    const error = ref('');
+    const error = ref(null);
     const totalListings = ref([]);
     const listing = ref('');
     const companyListings = ref([]);
 
     const getAllListings = async (filters = {}) => {
         loading.value = true;
+        error.value = null;
         try {
             const res = await api.get('listingsIndex', {
                 params: filters,
@@ -33,6 +34,7 @@ export const useListingStore = defineStore('listings', () => {
 
     const storeListing = async (payload) => {
         loading.value = true;
+        error.value = null;
         try {
             const res = await api.post('storeListing', payload);
             listing.value = res.data.listing;
