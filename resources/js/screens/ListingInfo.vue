@@ -35,7 +35,7 @@
                         <span class="industry-header"> {{ currentListing.work_from }}</span>
                         <span class="industry-header"> {{ currentListing.location }}</span>
                     </div>
-                        <button class="delete-btn" v-if="myListing">Delete</button>
+                        <button class="delete-btn" v-if="myListing" @click="deleteListingReturnHome">Delete</button>
                     </div>
             </div>
             </div>
@@ -188,10 +188,15 @@ const returnToHome = async () => {
     }
 }
 
-const deleteListing = async () => {
+const deleteListingReturnHome = async () => {
     loading.value = true;
     try {
-     
+        console.log('hello');
+        await listingStore.deleteListing(currentListing.value.id);
+        await router.push({
+            name: 'home',
+        });
+     console.log('hey');
     } catch(err) {
         error.value = err.response?.data?.message || 'failed to delete listing';
     } finally {
