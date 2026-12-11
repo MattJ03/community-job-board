@@ -35,7 +35,7 @@
                         <span class="industry-header"> {{ currentListing.work_from }}</span>
                         <span class="industry-header"> {{ currentListing.location }}</span>
                     </div>
-                        <button class="delete-btn">Delete</button>
+                        <button class="delete-btn" v-if="myListing">Delete</button>
                     </div>
             </div>
             </div>
@@ -112,12 +112,13 @@ import ListingCard from "../components/ListingCard.vue";
 import NavBar from "../components/NavBar.vue";
 import defaultLogo from '../assets/dafaultLogo.png';
 import clock from '../assets/clock.png';
+import api from '../axios.js';
 import logo from '../assets/logo.png';
 import dayjs from "dayjs";
 import RelativeTime from 'dayjs/plugin/relativeTime.js';
 import lightening from '../assets/lightening.png';
 import router from "../router/index.js";
-
+import { useAuthStore } from "../stores/AuthStore.js";
 
 dayjs.extend(RelativeTime);
 
@@ -127,6 +128,17 @@ const route = useRoute();
 const listingStore = useListingStore();
 const currentListingId = ref(route.params.listingId);
 const currentListing = ref('');
+const myListing = ref(false);
+
+watch(currentListing, async (newValue, oldValue) => {
+    const res = await api.get('/me');
+    if(currentListing.value.company_id === res.data.account.id) {
+        myListing.value = true;
+    } else {
+        myListing.value = false;
+    }
+});
+const authStore = useAuthStore();
 
 const isRecentListing = computed(() => {
     if (!currentListing.value?.created_at) return false
@@ -150,6 +162,7 @@ onMounted(async () => {
     await listingStore.getAllListings();
     await listingStore.showListing(currentListingId.value);
     currentListing.value = listingStore.listing;
+
 });
 
 function formatPay(pay) {
