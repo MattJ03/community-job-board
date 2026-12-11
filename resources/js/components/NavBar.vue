@@ -16,7 +16,7 @@
                     <div v-if="accountType === 'user'" class="horizontal-line"></div>
                     <span @click="moveToBookAppointment" v-if="accountType === 'user'">Book appointment</span>
                     <div v-if="accountType === 'user'" class="horizontal-line"></div>
-                    <span @click="">Our listings</span>
+                    <span @click="moveToMyCompanyListings()">Our listings</span>
                     <div v-if="accountType === 'company'" class="horizontal-line"></div>
                 </div>
             </div>
@@ -151,7 +151,7 @@ const storeUserPreferredIndustries = async () => {
     }
 }
 
-const moveTomyCompanyListings = async () => {
+const moveToMyCompanyListings = async () => {
     loading.value = true;
     try {
         await router.push({
