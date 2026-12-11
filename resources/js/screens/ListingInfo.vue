@@ -187,6 +187,17 @@ const returnToHome = async () => {
         loading.value = false;
     }
 }
+
+const deleteListing = async () => {
+    loading.value = true;
+    try {
+     
+    } catch(err) {
+        error.value = err.response?.data?.message || 'failed to delete listing';
+    } finally {
+        loading.value = false;
+    }
+};
 </script>
 <style scoped>
 .container {

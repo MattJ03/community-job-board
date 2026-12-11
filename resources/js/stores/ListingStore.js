@@ -83,6 +83,18 @@ export const useListingStore = defineStore('listings', () => {
         }
     }
 
+    const deleteListing = async(id) => {
+        loading.value = true;
+        try {
+            const res = await api.delete(`deleteListing/${id}`);
+
+        } catch(err) {
+            error.value = err.response?.data?.message || 'failed to delete listing';
+        } finally {
+            loading.value = false;
+        }
+    }
+
     return {
         loading,
         error,
@@ -93,6 +105,7 @@ export const useListingStore = defineStore('listings', () => {
         storeListing,
         showListing,
         getCompanyListings,
+        deleteListing,
     };
 
 });
