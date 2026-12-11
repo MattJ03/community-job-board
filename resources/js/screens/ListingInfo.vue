@@ -25,6 +25,7 @@
                     <span>{{ dayjs(currentListing.created_at).fromNow() }}</span>
                 </div>
                 </div>
+                    <div class="listing-key-points-delete">
                     <div class="listing-key-points">
                    <span class="industry-header"> {{ currentListing.industry }}</span>
                         <div class="industry-header" v-if="isRecentListing">
@@ -33,7 +34,8 @@
                         </div>
                         <span class="industry-header"> {{ currentListing.work_from }}</span>
                         <span class="industry-header"> {{ currentListing.location }}</span>
-
+                    </div>
+                        <button class="delete-btn">Delete</button>
                     </div>
             </div>
             </div>
@@ -239,12 +241,32 @@ const returnToHome = async () => {
     font-weight: 400;
     font-size: 20px;
 }
+.listing-key-points-delete {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    z-index: 5;
+}
 .listing-key-points {
     display: flex;
     flex-direction: row;
     gap: 5px;
-    margin-top: 12px;
     font-size: 15px;
+}
+.delete-btn {
+    border-radius: 10px;
+    border: none;
+    background-color: #ff0038;
+    color: #f7fafc;
+    font-size: 15px;
+    padding: 12px 16px;
+}
+.delete-btn:hover {
+    background-color: #B00020;
+    cursor: pointer;
 }
 .industry-header {
     display: flex;
