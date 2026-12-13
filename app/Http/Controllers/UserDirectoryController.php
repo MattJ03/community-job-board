@@ -15,10 +15,11 @@ class UserDirectoryController extends Controller
             ], 403);
         }
 
-        $users = User::withoutRole('admin')->orderBy('created_at', 'desc')->get();
+        $users = User::withoutRole('admin')->orderBy('created_at', 'desc')->withCount()->get();
 
         return response()->json([
             'users' => 'users',
+            'user_count' => $users->count(),
             'message' => 'all users',
         ]);
 
