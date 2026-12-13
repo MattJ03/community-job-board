@@ -48,9 +48,9 @@ class ListingPolicy
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(Company $company, Listing $listing): bool
+    public function delete(Company $company, Listing $listing, User $user): bool
     {
-        if($company->id === $listing->company_id) {
+        if(($company->id === $listing->company_id) || $user->hasRole('admin')) {
             return true;
         } else {
             return false;

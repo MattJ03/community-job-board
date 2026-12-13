@@ -44,5 +44,6 @@ class UserDirectoryController extends Controller
             'companies_count' => $companies->total(),
             'message' => 'all companies',
         ]);
+        
     }
 }

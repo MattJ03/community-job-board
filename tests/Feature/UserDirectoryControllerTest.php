@@ -52,4 +52,24 @@ class UserDirectoryControllerTest extends TestCase
             'companies_count' => 30,
         ]);
     }
+
+    public function test_non_admin_cannot_index_users(): void { 
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        $users = User::factory()->count(30)->create();
+
+        $response = $this->getJson('/api/usersIndex');
+        $response->assertStatus(403);
+    }
+
+    public function test_companies_cannot_get_users_index(): void {
+        $company = Company::factory()->create();
+        $this->actingAs($company);
+
+        $users = User::factory()->count(30)->create();
+
+        $response = $this->getJson('/api/companiesIndex');
+        $response->assertStatus(403);
+    }
 }
