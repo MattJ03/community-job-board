@@ -15,14 +15,31 @@ class UserDirectoryController extends Controller
             ], 403);
         }
 
-        $users = User::withoutRole('admin')->orderBy('created_at', 'desc')->withCount()->get();
+        $users = User::withoutRole('admin')->orderBy('created_at', 'desc')->paginate(25);
 
         return response()->json([
-            'users' => 'users',
+            'users' => $users,
             'user_count' => $users->count(),
             'message' => 'all users',
         ]);
 
+    }
 
+    public function indexOfCompanies(Request $request) {
+        $user = auth('sanctum')->user();
+
+        if(!auth()->check() || auth()->user()->hasRole('admin')) {
+            return response()->json([
+                'message' => 'unauthorised permissions',
+            ], 403);
+        }
+
+        $companies = Company::withoutRole('admin')->orderBy('created_at', 'desc')->paginate(25);
+
+        return response()->json([
+            'companies' => $companies,
+            'companies_count' => $companies->count(),
+            'message' => 'all companies',
+        ]);
     }
 }
