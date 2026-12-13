@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\User;
+use App\Models\Company;
 
 class UserDirectoryController extends Controller
 {
@@ -17,9 +19,10 @@ class UserDirectoryController extends Controller
 
         $users = User::withoutRole('admin')->orderBy('created_at', 'desc')->paginate(25);
 
+
         return response()->json([
             'users' => $users,
-            'user_count' => $users->count(),
+            'user_count' => $users->total(),
             'message' => 'all users',
         ]);
 
@@ -38,7 +41,7 @@ class UserDirectoryController extends Controller
 
         return response()->json([
             'companies' => $companies,
-            'companies_count' => $companies->count(),
+            'companies_count' => $companies->total(),
             'message' => 'all companies',
         ]);
     }

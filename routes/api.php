@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\IndustryController;
 use App\Http\Controllers\AppointmentController;
+use App\Http\Controllers\UserDirectoryController;
 
 Route::post('/registerUser', [AuthController::class, 'registerUser']);
 Route::post('/loginUser', [AuthController::class, 'loginUser']);
@@ -27,6 +28,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/deleteListing/{listing}', [ListingController::class, 'deleteListing']);
     Route::put('/storePreferredIndustries', [IndustryController::class, 'storePreferredIndustries']);
     Route::get('/usersPreferredIndustries', [IndustryController::class, 'getUsersPreferredIndustries']);
+    Route::get('/usersIndex', [UserDirectoryController::class, 'indexOfUsers']);
     Route::post('/bookAppointment', [AppointmentController::class, 'storeAppointment']);
 Route::delete('/deleteUser', [AuthController::class, 'deleteUser']);
 });
