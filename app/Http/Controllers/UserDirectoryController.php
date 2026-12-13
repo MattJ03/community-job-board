@@ -37,7 +37,7 @@ class UserDirectoryController extends Controller
             ], 403);
         }
 
-        $companies = Company::withoutRole('admin')->orderBy('created_at', 'desc')->paginate(25);
+        $companies = Company::with('listings')->orderBy('created_at', 'desc')->paginate(25);
 
         return response()->json([
             'companies' => $companies,
