@@ -6,6 +6,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 use App\Models\User;
+use App\Models\Company;
 use Database\Seeders\RolesAndPermissionSeeder;
 
 class UserDirectoryControllerTest extends TestCase
@@ -28,6 +29,7 @@ class UserDirectoryControllerTest extends TestCase
         $user = User::factory()->create()->assignRole('admin');
         $this->actingAs($user);
         User::factory()->count(30)->create();
+        Company::factory()->create();
 
         $response = $this->getJson('/api/usersIndex');
         $response->assertStatus(200);
@@ -35,5 +37,19 @@ class UserDirectoryControllerTest extends TestCase
             'user_count' => 30,
         ]);
         
+    }
+
+    public function test_index_of_companies_returns_all_companies_test(): void {
+        $user = User::factory()->create()->assignRole('admin');
+        $this->actingAs($user);
+
+        $companies = Company::factory()->count(30)->create();
+        $users = User::factory()->create();
+
+        $response = $this->getJson('/api/companiesIndex');
+        $response->assertStatus(200);
+        $response->assertJsonFragment([
+            'companies_count' => 30,
+        ]);
     }
 }

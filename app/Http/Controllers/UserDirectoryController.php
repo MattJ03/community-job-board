@@ -31,7 +31,7 @@ class UserDirectoryController extends Controller
     public function indexOfCompanies(Request $request) {
         $user = auth('sanctum')->user();
 
-        if(!auth()->check() || auth()->user()->hasRole('admin')) {
+        if(!auth()->check() || !auth()->user()->hasRole('admin')) {
             return response()->json([
                 'message' => 'unauthorised permissions',
             ], 403);
